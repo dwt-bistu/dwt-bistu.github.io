@@ -4,10 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>第十届科技创新节成果展·线上导览</title>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
-<link rel="preload" as="image" href="https://cdn.jsdelivr.net/gh/dwt-bistu/dwt-bistu.github.io@f1a3bc186c08248660d565e476372a86a2f2c9c1/assets/kv.jpg">
-<!-- build: 17+cdn -->
+<!-- build: 16+fix -->
 <style>
   :root{
     --red:#ED1C24; --red-deep:#C8102E; --blue:#252D8F; --blue-deep:#1B2168; --navy:#10164A; --sky:#A2DADB; --taupe:#6B5F4A;
@@ -278,7 +275,7 @@
 <!-- 封面：主视觉全幅融入 -->
 <section class="hero" id="top">
   <div class="kvwrap">
-    <img src="https://cdn.jsdelivr.net/gh/dwt-bistu/dwt-bistu.github.io@f1a3bc186c08248660d565e476372a86a2f2c9c1/assets/kv.jpg" alt="第十届科技创新成果展主视觉：十载科创 智启新程">
+    <img src="assets/kv.jpg" alt="第十届科技创新成果展主视觉：十载科创 智启新程">
   </div>
   <div class="panel">
     <span class="kicker">北京信息科技大学 · 第十届科技创新节</span>
@@ -407,7 +404,7 @@
     <div class="guide reveal">
       <h4>分区平面图</h4>
       <p style="margin:0 0 10px;color:#5a6b8c;font-size:13px">学生发展中心一层各展区分布与参观动线如下：</p>
-      <img src="https://cdn.jsdelivr.net/gh/dwt-bistu/dwt-bistu.github.io@f1a3bc186c08248660d565e476372a86a2f2c9c1/assets/plan.jpg" alt="分区平面图" loading="lazy" style="width:100%;border-radius:14px;display:block;box-shadow:0 6px 24px rgba(13,17,56,.12)">
+      <img src="assets/plan.jpg" alt="分区平面图" loading="lazy" style="width:100%;border-radius:14px;display:block;box-shadow:0 6px 24px rgba(13,17,56,.12)">
     </div>
     <div class="guide reveal">
       <h4>温馨提示</h4>
@@ -439,7 +436,7 @@
 <footer>
   <div class="inner">
     <div class="mascot-f reveal">
-      <img src="https://cdn.jsdelivr.net/gh/dwt-bistu/dwt-bistu.github.io@f1a3bc186c08248660d565e476372a86a2f2c9c1/assets/mascot.jpg" alt="科技创新节吉祥物">
+      <img src="assets/mascot.jpg" alt="科技创新节吉祥物">
       <div>
         <h5>第十届科技创新节成果展</h5>
         <p>主办：党委学生工作部（武装部）、学生处<br>协办：各学院、相关职能部门</p>
@@ -593,7 +590,7 @@ document.getElementById("clgList").innerHTML = CLG.map(function(c,i){
   return '<div class="clg reveal" data-idx="'+i+'"><span class="nm">'+c[0]+'</span><span class="tt">'+c[1]+'</span><span class="dmore">查看详情 ›</span></div>';
 }).join("");
 function bigCard(p,i){
-  var pic = p.img ? '<div class="pic"><img loading="lazy" src="'+CDN+(/^\d+$/.test(p.img)?"real/r"+String(p.img).padStart(2,"0"):"tzb/"+p.img)+'.jpg" alt=""></div>' : '';
+  var pic = p.img ? '<div class="pic"><img loading="lazy" src="assets/'+(/^\d+$/.test(p.img)?"real/r"+String(p.img).padStart(2,"0"):"tzb/"+p.img)+'.jpg" alt=""></div>' : '';
   return '<article class="card reveal" data-id="'+p.id+'">'+pic+
     '<div class="body"><div class="org">'+String(i+1).padStart(2,"0")+' · '+p.org+'</div><h3>'+p.name+'</h3>'+
     (p.note?'<div class="note">'+p.note+'</div>':'')+
@@ -604,7 +601,7 @@ var SHORT={"机电工程学院":"机电","仪器科学与光电工程学院":"�
   "传播艺术与科学学院":"传播","外国语学院":"外国语","理学院":"理","勤信荣誉学院":"荣誉","应用技术学院":"应技"};
 function miniCard(p,i){
   var th = p.img
-    ? '<div class="th"><img loading="lazy" src="'+CDN+(/^\d+$/.test(p.img)?"real/r"+String(p.img).padStart(2,"0"):"kp/"+p.img)+'.jpg" alt=""></div>'
+    ? '<div class="th"><img loading="lazy" src="assets/'+(/^\d+$/.test(p.img)?"real/r"+String(p.img).padStart(2,"0"):"kp/"+p.img)+'.jpg" alt=""></div>'
     : '<div class="th noimg"><span>互动体验</span></div>';
   return '<div class="mini reveal" data-id="'+p.id+'">'+th+
     '<div class="tx"><h4>'+p.name+'</h4><div class="m"><span class="col">'+(SHORT[p.org]||p.org)+'</span>'+
@@ -614,7 +611,7 @@ function miniCard(p,i){
     '<div class="idx">'+String(i+1).padStart(2,"0")+'</div></div>';
 }
 function xqCard(p,i){
-  var pic = p.img ? '<div class="pic"><img loading="lazy" src="'+CDN+'xq/'+p.img+'.jpg" alt=""></div>' : '';
+  var pic = p.img ? '<div class="pic"><img loading="lazy" src="assets/xq/'+p.img+'.jpg" alt=""></div>' : '';
   return '<article class="card reveal" data-id="'+p.id+'">'+pic+
     '<div class="body"><div class="org">'+String(i+1).padStart(2,"0")+' · '+p.org+'</div><h3>'+p.name+'</h3>'+
     (p.note?'<div class="note">'+p.note+'</div>':'')+
@@ -690,20 +687,11 @@ function goVote(){
 
 /* ================= 项目详情弹层 ================= */
 var dSheetEl=document.getElementById("dSheet"),dMaskEl=document.getElementById("dMask");
-var CDN="https://cdn.jsdelivr.net/gh/dwt-bistu/dwt-bistu.github.io@f1a3bc186c08248660d565e476372a86a2f2c9c1/assets/";
-/* CDN 图加载失败时自动回退到源站相对路径，双保险 */
-document.addEventListener("error",function(e){
-  var t=e.target;
-  if(t&&t.tagName==="IMG"&&t.src.indexOf("cdn.jsdelivr.net")>-1){
-    t.onerror=null;
-    t.src=t.src.replace("https://cdn.jsdelivr.net/gh/dwt-bistu/dwt-bistu.github.io@f1a3bc186c08248660d565e476372a86a2f2c9c1","");
-  }
-},true);
 function imgKey(p){return (typeof p.img==="number")?"r"+String(p.img).padStart(2,"0"):p.img;}
 function imgURL(k){
   if(typeof IMGD!=="undefined"&&IMGD[k])return IMGD[k];
   var f=k.charAt(0)==="r"?"real/":(k.charAt(0)==="v"?"review/":(k.charAt(0)==="g"?"gal/":(k.charAt(0)==="k"?"kp/":(k.charAt(0)==="x"?"xq/":"tzb/"))));
-  return CDN+f+k+".jpg";
+  return "assets/"+f+k+".jpg";
 }
 function findItem(id){
   var all={};[TZB,FC,XQ,KP].forEach(function(a){a.forEach(function(p){all[p.id]=p;});});
